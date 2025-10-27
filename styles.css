@@ -1,0 +1,663 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY - Background dihapus agar full screen */
+body {
+  font-family: 'Poppins', sans-serif; /* Font Google yang lebih keren */
+  background: #ffffff; /* Background putih bersih, tanpa gradien atau pola */
+  color: #38404f;
+  line-height: 1.6;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden; /* Hindari scroll horizontal */
+}
+
+/* CONTAINER - Full screen */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100vw; /* Full width */
+  margin: 0; /* Hapus margin agar full screen */
+  background: #f6f8fa;
+  border-radius: 0; /* Hapus border-radius agar full screen */
+  border: none; /* Hapus border */
+  box-shadow: none; /* Hapus shadow agar full screen */
+  overflow: hidden;
+  transition: none; /* Hapus transisi hover */
+}
+
+/* HEADER - Adjusted for full screen */
+header {
+  width: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); /* Gradien tetap di header */
+  color: #ffffff;
+  text-align: center;
+  padding: 26px 0 19px 0;
+  box-shadow: 0 3px 10px -8px #bacad7;
+  letter-spacing: 1px;
+  font-weight: 500;
+  border-bottom: 2px solid #e2e8f04b;
+}
+
+/* Wrapper untuk foto dan judul */
+.profile-header-content {
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 15px; 
+  padding: 0 20px; 
+}
+
+/* Gaya Foto Profil di Header */
+.profile-photo-header {
+  width: 70px; 
+  height: 70px;
+  border-radius: 50%; 
+  object-fit: cover;
+  border: 3px solid #f6f8fa; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-photo-header:hover {
+    transform: scale(1.05) rotate(5deg); /* Animasi rotasi halus */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Judul "Profil Mahasiswa" */
+header h1 {
+  font-size: 2.3rem; 
+  letter-spacing: 1.5px; 
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  margin: 0; 
+}
+
+/* Hapus class .profile-photo lama yang ambigu */
+.profile-photo {
+  display: none !important; 
+}
+
+/* MAIN CONTENT WRAPPER - DEFAULT (DESKTOP > 1025PX) */
+/* Layout 3 Kolom Penuh: 25% | 50% | 25% */
+.main-content-wrapper {
+  display: flex;
+  flex-direction: row; 
+  flex-wrap: nowrap; 
+  width: 100%;
+  border-bottom: 1px solid #e0e7ef;
+  background: transparent;
+  align-items: flex-start; 
+  flex: 1; /* Agar mengisi sisa tinggi */
+}
+
+/* NAV - DEFAULT (DESKTOP > 1025PX) */
+nav {
+  width: 25%;
+  background: linear-gradient(180deg, #e3eaf2cc 0%, #d1d9e6 100%);
+  padding: 28px 10px 28px 22px;
+  border-right: 1px solid #ccd5de;
+  border-bottom: none;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column; 
+  justify-content: flex-start;
+  border-radius: 0 0 14px 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex; 
+  flex-direction: column; 
+}
+
+nav ul li {
+  margin-bottom: 12px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #5d6b83;
+  font-weight: 600;
+  font-size: 1.08rem;
+  display: block;
+  padding: 9px 16px;
+  border-radius: 7px;
+  background: transparent;
+  transition: background 0.3s, color 0.3s, box-shadow 0.25s, transform 0.2s;
+  box-shadow: 0 1px 6px 0 rgba(80,110,150,0.03);
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 11px 0 rgba(120,170,220,0.11);
+  transform: translateX(5px);
+}
+
+/* SECTION - DEFAULT (DESKTOP > 1025PX) */
+section {
+  width: 50%; 
+  padding: 32px 25px;
+  background: #f3f6fa;
+  border-right: 1px solid #bbb; 
+  min-height: 290px;
+  box-shadow: 0 2px 18px 0 rgba(40,60,80,0.03);
+  border-radius: 0 0 14px 0;
+  flex: 1; /* Agar mengisi sisa tinggi */
+}
+
+.content-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.content-card:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section h2 {
+  font-size: 1.18rem;
+  color: #667eea;
+  font-weight: 600;
+  border-bottom: 1.8px solid #c7d7e4;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+/* CARD/INFO AGAR RAPI */
+section p, aside p {
+  margin-bottom: 9px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-card {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.experience-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.experience-list li {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.experience-list li:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ASIDE - DEFAULT (DESKTOP > 1025PX) */
+aside {
+  width: 25%; 
+  background-color: #edf2f7;
+  border-top: none; 
+  border-left: none; 
+  border-bottom: none;
+  padding: 28px 18px; 
+  border-radius: 0 0 14px 14px;
+}
+
+aside h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+  color: #5b85a2;
+}
+
+/* FOOTER - GAYA MODERN */
+footer {
+  width: 100%;
+  text-align: left;
+  padding: 18px 25px; 
+  background: linear-gradient(90deg, #d8e2ed 0%, #c5d3e0 100%);
+  color: #516078;
+  font-size: 1.02rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #bacad7;
+  gap: 20px;
+  box-shadow: 0 -4px 10px -8px rgba(0, 0, 0, 0.1); 
+}
+footer p {
+  margin: 0; 
+}
+.footer-right {
+  text-align: right;
+  margin-left: auto;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.footer-right small {
+  font-size: 0.83em;
+  color: #6d7f95; 
+}
+
+/* FOOTER SOCIALS - GAYA MODERN */
+.footer-social {
+  display: flex;
+  gap: 10px; 
+  align-items: center;
+  margin: 0;
+}
+.footer-social a.social {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f0f4f8; 
+  color: #5d6b83;
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 25px; 
+  transition: all 0.25s ease-out;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 10px rgba(80, 110, 150, 0.08);
+  border: 1px solid #dce4ed;
+}
+.footer-social a.social img {
+  width: 17px; 
+  height: 17px;
+  filter: grayscale(80%) brightness(1.1); 
+  opacity: 0.85;
+  transition: filter 0.25s, opacity 0.25s;
+}
+
+/* Efek Hover */
+.footer-social a.social:hover {
+  box-shadow: 0 4px 15px rgba(50, 80, 120, 0.2); 
+  transform: translateY(-2px); 
+}
+.footer-social a.social:hover img {
+  filter: none; 
+  opacity: 1;
+}
+
+/* Penyesuaian Warna Hover Khusus */
+.footer-social a.twitter:hover { 
+  background: #d4e7f7; 
+  color: #1da1f2;
+  border-color: #a8d5f9;
+}
+.footer-social a.facebook:hover { 
+  background: #d4e7f7; 
+  color: #1877f2;
+  border-color: #a8d5f9;
+}
+.footer-social a.instagram:hover { 
+  background: #fbe0e7; 
+  color: #e1306c; 
+  border-color: #f7bcd4;
+}
+
+
+/* ======================
+   SKILLS PROGRESS BAR STYLE
+======================= */
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    margin-top: 15px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 5px 0; 
+}
+
+.skill-item p {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    color: #38404f;
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-end;
+}
+
+.skill-bar {
+    background: #e2e8f0;
+    border-radius: 6px; 
+    height: 10px; 
+    width: 100%;
+    overflow: hidden; 
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1); 
+    position: relative;
+}
+
+.skill-progress {
+    height: 100%;
+    background: #4b7fae; 
+    transition: width 1.5s ease-out; 
+    position: relative;
+    border-radius: 6px;
+    box-shadow: none; 
+}
+
+.skill-percent {
+    color: #5b85a2; 
+    font-weight: 700;
+    font-size: 0.85em;
+    text-shadow: none;
+}
+
+
+/* ======================
+   RESPONSIVE DESIGN
+======================= */
+
+/* SMARTPHONE (<700px) */
+@media (max-width: 700px) {
+  /* Header di smartphone */
+  .profile-header-content {
+    flex-direction: column; 
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .profile-photo-header {
+      width: 60px;
+      height: 60px;
+      border-width: 2px;
+  }
+  header h1 {
+    font-size: 1.8rem; 
+    text-align: center;
+  }
+
+  .container {
+    max-width: 100vw;
+    border: none;
+    box-shadow: none;
+  }
+  header {
+    padding: 12px 0;
+  }
+  .main-content-wrapper {
+    flex-direction: column;
+    border-bottom: none;
+  }
+  nav, section, aside {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-left: none;
+    padding: 9px 6px;
+    border-radius: 0;
+  }
+  nav {
+    border-bottom: 1px solid #bbb;
+  }
+  nav ul {
+    flex-direction: column; 
+    gap: 5px;
+    margin-bottom: 0;
+  }
+  nav ul li {
+    margin-bottom: 0;
+  }
+  nav ul li a {
+    text-align: center;
+  }
+  section {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 6px;
+    font-size: 0.98rem;
+  }
+  aside {
+    border-bottom: none;
+    border-top: 1px solid #ddd;
+    padding: 11px 6px;
+  }
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 6px;
+    font-size: 0.90rem;
+    gap: 10px;
+  }
+  .footer-social {
+      justify-content: center; 
+  }
+  .footer-right {
+    margin-left: 0;
+    text-align: center;
+    margin-top: 5px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablet Portrait (701px - 900px) - LAYOUT TUMPUKAN VERTIKAL + MENU HORIZONTAL */
+@media (min-width: 701px) and (max-width: 900px) {
+  /* Header di tablet portrait */
+  .profile-header-content {
+    gap: 10px;
+  }
+  .profile-photo-header {
+      width: 65px;
+      height: 65px;
+      border-width: 2.5px;
+  }
+  header h1 {
+      font-size: 2rem;
+  }
+
+  /* Layout Tumpukan Vertikal */
+  .main-content-wrapper {
+    flex-direction: column; 
+    border-bottom: none;
+  }
+  nav {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #bbb;
+    padding: 18px 8px;
+    min-width: unset;
+    border-radius: 0;
+    flex-direction: row; 
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav ul {
+    flex-direction: row; 
+    gap: 18px;
+  }
+  nav ul li {
+    margin-bottom: 0;
+  }
+  nav ul li a {
+    font-size: 1rem;
+    padding: 8px 14px;
+  }
+  section, aside {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-left: none;
+    padding: 20px 16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  section {
+    border-bottom: 1px solid #ddd;
+  }
+  aside {
+    border-bottom: none;
+    border-top: 1px solid #ddd;
+  }
+}
+
+/* Tablet Landscape (901px - 1024px) - LAYOUT 2 KOLOM + ASIDE DI BAWAH (25% | 75%) */
+@media (min-width: 901px) and (max-width: 1024px) {
+  /* Header di tablet landscape */
+  .profile-header-content {
+    gap: 15px;
+  }
+  .profile-photo-header {
+      width: 70px;
+      height: 70px;
+      border-width: 3px;
+  }
+  header h1 {
+      font-size: 2.3rem;
+  }
+
+  /* Layout 2 Kolom Utama + Aside 100% di bawah */
+  .main-content-wrapper {
+    flex-direction: row; 
+    flex-wrap: wrap; /* PENTING: Agar aside 100% turun */
+    align-items: flex-start;
+    border-bottom: 1px solid #e0e7ef;
+  }
+  
+  /* NAV - 25% | Vertikal */
+  nav {
+    width: 25%;
+    min-width: 160px;
+    border-right: 1px solid #ccd5de;
+    border-bottom: none;
+    padding: 28px 10px 28px 22px;
+    flex-direction: column; 
+    justify-content: flex-start;
+    border-radius: 0 0 14px 0;
+  }
+  nav ul {
+    flex-direction: column; 
+    gap: 0;
+  }
+  nav ul li {
+    margin-bottom: 12px;
+  }
+  nav ul li a {
+    font-size: 1.08rem;
+    padding: 9px 16px;
+  }
+  
+  /* SECTION - 75% */
+  section {
+    width: 75%; /* 100% - 25% nav = 75% */
+    border-right: none; /* Tidak ada aside di samping */
+    border-bottom: none;
+    padding: 32px 25px;
+    box-shadow: 0 2px 18px 0 rgba(40,60,80,0.03);
+    border-radius: 0 0 14px 0;
+  }
+  
+  /* ASIDE - 100% (Di bawah Nav dan Section) */
+  aside {
+    width: 100%; 
+    border-top: 1px solid #cdd8e2;
+    padding: 22px 25px;
+    border-left: none; 
+    background-color: #edf2f7;
+  }
+}
+
+/* Desktop (> 1025px) - LAYOUT 3 KOLOM PENUH (25% | 50% | 25%) */
+@media (min-width: 1025px) {
+  /* Header di desktop */
+  .profile-header-content {
+    gap: 15px;
+  }
+  .profile-photo-header {
+      width: 70px;
+      height: 70px;
+      border-width: 3px;
+  }
+  header h1 {
+      font-size: 2.3rem;
+  }
+
+  /* Layout 3 Kolom Penuh */
+  .main-content-wrapper {
+    flex-direction: row; 
+    flex-wrap: nowrap; /* Agar elemen sejajar */
+    align-items: flex-start;
+    border-bottom: 1px solid #e0e7ef;
+  }
+  
+  /* NAV - 25% | Vertikal */
+  nav {
+    width: 25%;
+    min-width: 180px;
+    border-right: 1px solid #ccd5de;
+    border-bottom: none;
+    padding: 28px 10px 28px 22px;
+    flex-direction: column; 
+    justify-content: flex-start;
+    border-radius: 0 0 14px 0;
+  }
+  nav ul {
+    flex-direction: column; 
+    gap: 0;
+  }
+  nav ul li {
+    margin-bottom: 12px;
+  }
+  nav ul li a {
+    font-size: 1.08rem;
+    padding: 9px 16px;
+  }
+  
+  /* SECTION - 50% | Border Kanan */
+  section {
+    width: 50%; 
+    border-right: 1px solid #bbb; 
+    border-bottom: none;
+    padding: 32px 25px;
+    box-shadow: 0 2px 18px 0 rgba(40,60,80,0.03);
+    border-radius: 0 0 14px 0;
+  }
+  
+  /* ASIDE - 25% | Sidebar Kanan */
+  aside {
+    width: 25%; 
+    border-top: none;
+    border-left: none; 
+    padding: 28px 18px;
+    background-color: #edf2f7;
+    border-radius: 0 0 14px 14px;
+  }
+}

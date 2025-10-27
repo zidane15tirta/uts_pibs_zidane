@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Tambahkan Google Fonts untuk font yang lebih keren -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="profile-header-content">
+            <img src="pp_zidane.jpg" alt="Foto Profil Zidane" class="profile-photo-header">
+            <h1>Profil Mahasiswa</h1>
+        </div>
+    </header>
+    <div class="main-content-wrapper">
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showContent('biodata')">Biodata</a></li>
+                <li><a href="#" onclick="showContent('pendidikan')">Pendidikan</a></li>
+                <li><a href="#" onclick="showContent('pengalaman')">Pengalaman</a></li>
+                <li><a href="#" onclick="showContent('keahlian')">Keahlian</a></li>
+                <li><a href="#" onclick="showContent('publikasi')">Publikasi</a></li>
+            </ul>
+        </nav>
+        <section id="content">
+            <div id="biodata" class="content-card">
+                <h2>Biodata</h2>
+                <div class="info-list">
+                    <div class="info-card">
+                        <strong>NIM:</strong> 2024081010
+                    </div>
+                    <div class="info-card">
+                        <strong>Nama:</strong> Zidane Tirta Nugraha
+                    </div>
+                    <div class="info-card">
+                        <strong>Agama:</strong> Katolik
+                    </div>
+                    <div class="info-card">
+                        <strong>Tanggal Lahir:</strong> 10 Juli 2006
+                    </div>
+                    <div class="info-card">
+                        <strong>Tempat Lahir:</strong> Tangerang Selatan
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pendidikan" style="display:none;" class="content-card">
+                <h2>Pendidikan</h2>
+                <div class="info-list">
+                    <div class="info-card">
+                        <strong>2024 - Sekarang:</strong> Sistem Informasi, Universitas Pembangunan Jaya (Smt 3)
+                    </div>
+                    <div class="info-card">
+                        <strong>2021 - 2024:</strong> SMK Yadika 5 (Teknik Komputer & Jaringan)
+                    </div>
+                    <div class="info-card">
+                        <strong>2018 - 2021:</strong> SMP Strada Bhakti Utama
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pengalaman" style="display:none;" class="content-card">
+                <h2>Pengalaman</h2>
+                <ul class="experience-list">
+                    <li class="info-card">
+                        <strong>Driver Shopee (Paruh Waktu):</strong> Mengelola pengiriman barang yang efisien dan tepat waktu.
+                    </li>
+                    <li class="info-card">
+                        <strong>Panitia PRIMA | Divisi Kesehatan (2025):</strong> Bertanggung jawab penuh atas kesiapsiagaan medis dan penanganan pertolongan pertama pada mahasiswa baru selama acara orientasi berlangsung. Menunjukkan ketenangan dan efektivitas dalam situasi darurat.
+                    </li>
+                    <li class="info-card">
+                        <strong>Praktik Kerja Lapangan (PKL) | Sekolah Tinggi Akuntansi Negara (STAN)|(2024):</strong> Berpartisipasi aktif di Bagian Tata Usaha dan Data, fokus pada analisis alur data dan dokumentasi sistem informasi internal.
+                    </li>
+                </ul>
+            </div>
+            
+            <div id="keahlian" style="display:none;" class="content-card">
+                <h2>Keahlian Teknis</h2>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <p>HTML & CSS <span class="skill-percent">85%</span></p>
+                        <div class="skill-bar" data-level="85">
+                            <div class="skill-progress" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <p>SQL (Database Query) <span class="skill-percent">75%</span></p>
+                        <div class="skill-bar" data-level="75">
+                            <div class="skill-progress" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <p>Python Programming <span class="skill-percent">70%</span></p>
+                        <div class="skill-bar" data-level="70">
+                            <div class="skill-progress" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <p>Machine Learning (Linear Regression, Decision Tree) <span class="skill-percent">60%</span></p>
+                        <div class="skill-bar" data-level="60">
+                            <div class="skill-progress" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <p>JavaScript (Dasar) <span class="skill-percent">55%</span></p>
+                        <div class="skill-bar" data-level="55">
+                            <div class="skill-progress" style="width: 55%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="publikasi" style="display:none;" class="content-card">
+                <h2>Publikasi dan Proyek</h2>
+                <div class="info-list">
+                    <div class="info-card">
+                        <strong>Jurnal Ilmiah:</strong> "Prediksi gaji karyawan dengan machine learning menggunakan teknik linear regression dan decision tree" (2025)
+                    </div>
+                    <div class="info-card">
+                        <strong>Artikel Blog (Medium):</strong> "VIHARA SIDDHARTA : Sejarah dan Toleransi umat Buddha di Tangerang Selatan" (2024)
+                    </div>
+                </div>
+            </div>
+        </section>
+        <aside>
+            <h3>Hobi</h3>
+            <p>Sepak Bola, Lari, Futsal, dan Bulu tangkis</p>
+        </aside>
+    </div>
+    <footer>
+        <p class="footer-social">
+             <a href="https://www.linkedin.com/in/zidane-tirta-nugraha-0b3814363?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social linkedin">
+                LinkedIn
+            </a>
+            <a href="https://www.instagram.com/zidane15tirta___/" target="_blank" class="social instagram">
+                Instagram
+            </a>
+        </p>
+        <span class="footer-right">PROFIL ZIDANE<br><small>Konsisten dalam Proses, Optimis pada Hasil.</small></span>
+    </footer>
+</div>
+<script>
+function showContent(content) {
+    const sections = document.querySelectorAll('#content > div');
+    sections.forEach(section => {
+        section.style.display = 'none';
+        section.classList.remove('fade-in'); // Hapus animasi sebelumnya
+    });
+    const activeSection = document.getElementById(content);
+    activeSection.style.display = 'block';
+    activeSection.classList.add('fade-in'); // Tambahkan animasi fade-in
+    
+    // Panggil fungsi inisialisasi skill bar saat keahlian ditampilkan
+    if (content === 'keahlian') {
+        initializeSkillBars();
+    }
+}
+
+function initializeSkillBars() {
+    const skillProgresses = document.querySelectorAll('.skill-progress');
+    skillProgresses.forEach(bar => {
+        // Ambil level dari parent div
+        const level = bar.parentElement.getAttribute('data-level');
+        
+        // Atur label persentase (akan digunakan oleh CSS ::after)
+        bar.setAttribute('data-percent', level + '%');
+        
+        // Animasi progress bar dari 0 ke level
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = level + '%';
+        }, 100); // Delay kecil untuk efek animasi
+    });
+}
+
+// Inisialisasi label persentase untuk konten yang aktif saat dimuat (misalnya: Biodata)
+document.addEventListener('DOMContentLoaded', () => {
+    // Memastikan label persentase diset jika 'keahlian' adalah default active content
+    // Jika tidak, label akan diset saat tombol 'Keahlian' diklik
+});
+</script>
+</body>
+</html>
